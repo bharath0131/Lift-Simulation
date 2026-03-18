@@ -27,6 +27,8 @@ function generate() {
     simulation.style.position = 'relative';
     const liftWidth = 50;
     const spacing = 60;
+    const totalWidth = (liftsValue * (liftWidth + spacing)) + 150;
+    simulation.style.minWidth = totalWidth + 'px';
 
     const liftBusy = Array(liftsValue).fill(false);
     const queue = []; // Queue to hold requests
