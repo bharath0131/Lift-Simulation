@@ -1,25 +1,196 @@
-html, body{
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-color: #f9fafb;
+    --card-bg: #ffffff;
+    --text-color: #111827;
+    --border-radius: 8px;
+}
+
+html, body {
     padding: 0;
     margin: 0;
-    background-color: beige;
+    background-color: var(--bg-color);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-color);
+    min-height: 100vh;
 }
-.liftSim{
+
+.liftSim {
     text-align: center;
-    color: rgb(68, 68, 68);
+    color: var(--text-color);
+    margin-top: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    font-size: 2.5rem;
 }
-.lift {
-    overflow: hidden;
-    position: relative;
-}
-.leftDoor, .rightDoor{
-    background-color: gray;
-    height: 78px;
-    width: 30px;
-    border: 1px solid darkgray;
-}
-.generator{
+
+.generator {
     display: flex;
     flex-direction: row;
-    justify-content: space-evenly;
-    padding: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    margin: 0 auto 2rem;
+    max-width: 600px;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.liftin, .floorsin {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+input[type="number"] {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    width: 150px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+button {
+    padding: 0.6rem 1.5rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    height: 42px;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Enhancing simulation area generally without breaking JS inline styles */
+.simulation {
+    margin: 0 auto;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0 1rem 2rem 1rem;
+    display: flex;
+    flex-direction: column-reverse; /* Reverses order if using flex, but JS relies on absolute positioning for lifts */
+}
+
+.lift {
+    border-radius: 4px;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.7);
+    border: 2px solid #374151; /* Dark border to represent lift shaft */
+    box-sizing: border-box;
+}
+
+.leftDoor, .rightDoor {
+    background-color: #9ca3af !important;
+    border: 1px solid #6b7280 !important;
+    background-image: linear-gradient(to right, #d1d5db, #9ca3af) !important;
+    box-sizing: border-box;
+}
+
+.rightDoor {
+    background-image: linear-gradient(to left, #d1d5db, #9ca3af) !important;
+}
+
+.floors {
+    position: relative;
+    padding-bottom: 2px;
+}
+
+/* Floor text */
+.floors p {
+    font-weight: 600;
+    margin: 0 1rem !important;
+    display: inline-block;
+    vertical-align: middle;
+    color: #374151;
+    min-width: 80px;
+    text-align: left;
+}
+
+.btns {
+    gap: 0.5rem;
+    padding: 10px 0;
+    display: inline-flex !important;
+    vertical-align: middle;
+}
+
+.btns button {
+    height: auto;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.875rem;
+}
+
+.btns button.up {
+    background-color: #10b981;
+}
+
+.btns button.up:hover {
+    background-color: #059669;
+}
+
+.btns button.down {
+    background-color: #ef4444;
+}
+
+.btns button.down:hover {
+    background-color: #dc2626;
+}
+
+hr {
+    border: 0 !important;
+    height: 3px !important;
+    background-image: linear-gradient(to right, #9ca3af, #d1d5db) !important;
+    margin: 0 !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Responsive generator inputs */
+@media (max-width: 600px) {
+    .generator {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    input[type="number"] {
+        width: auto;
+    }
+    button {
+        width: 100%;
+    }
+    .liftSim {
+        font-size: 2rem;
+        margin-top: 1rem;
+    }
 }
